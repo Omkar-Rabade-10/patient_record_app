@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Record System</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f2f2f2; }
+        table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+        table { width: 100%; background: white; }
+        h2 { color: darkblue; }
+    </style>
+</head>
+<body>
+    <h2>Add Patient Record</h2>
+    <form method="POST" action="/add">
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br>
+        <label>Phone:</label><br>
+        <input type="text" name="phone" required><br>
+        <label>Disease:</label><br>
+        <input type="text" name="disease" required><br>
+        <label>Medicine:</label><br>
+        <input type="text" name="medicine" required><br><br>
+        <button type="submit">Add Patient</button>
+    </form>
+
+    <h2>Patient Records</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Phone</th><th>Disease</th><th>Medicine</th>
+        </tr>
+        {% for patient in patients %}
+        <tr>
+            <td>{{ patient[0] }}</td>
+            <td>{{ patient[1] }}</td>
+            <td>{{ patient[2] }}</td>
+            <td>{{ patient[3] }}</td>
+            <td>{{ patient[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
